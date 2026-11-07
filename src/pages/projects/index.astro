@@ -31,6 +31,7 @@ import { isExternal, projectHref, projects } from '../../data/projects';
                   </span>
                   <span class="meta">
                     <span class="name">{p.name}</span>
+                    {p.status && <span class="status">{p.status}</span>}
                     <span class="year">{p.year}</span>
                   </span>
                   <span class="tagline">{p.page?.tagline ?? p.description}</span>
@@ -130,6 +131,17 @@ import { isExternal, projectHref, projects } from '../../data/projects';
   .year {
     font-size: 12px;
     color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .status {
+    padding: 2px 8px;
+    border: 1px solid color-mix(in srgb, var(--glow) 55%, transparent);
+    border-radius: 999px;
+    color: var(--glow);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     white-space: nowrap;
   }
 

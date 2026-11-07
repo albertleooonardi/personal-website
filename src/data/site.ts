@@ -61,4 +61,11 @@ export const sources: Record<string, Source> = {
     summary: 'A weather app that checks rain along your route, with live radar and an AI assistant.',
     href: '/projects/aether',
   },
+  leo: {
+    name: 'L.E.O.',
+    role: 'LLM Efficiency Orchestrator',
+    dates: '2026 · in progress',
+    summary: 'A local-first orchestrator that routes every task to the cheapest model that can do it well — still in progress and actively being built.',
+    href: '/projects/leo',
+  },
 };

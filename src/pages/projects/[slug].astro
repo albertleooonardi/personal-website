@@ -32,6 +32,7 @@ const host = project.link && isExternal(project.link) ? new URL(project.link).ho
     <header>
       <a class="back" href="/projects">← Projects</a>
       <h1>{project.name}</h1>
+      {project.status && <p class="status">{project.status} — still in progress, actively being built</p>}
       <p class="tagline">{page.tagline}</p>
       <p class="about"><Parts parts={page.about} /></p>
       {
@@ -167,15 +168,39 @@ const host = project.link && isExternal(project.link) ? new URL(project.link).ho
   }
 
   h1 {
-    margin-top: 40px;
+    margin-top: 24px;
+    text-align: center;
     font-size: 34px;
     font-weight: 500;
     line-height: 1.15;
     letter-spacing: -0.015em;
   }
 
+  .case header {
+    text-align: center;
+  }
+
+  .case header .status,
+  .case header .tech,
+  .case header .site {
+    justify-content: center;
+  }
+
+  .status {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 3px 10px;
+    border: 1px solid color-mix(in srgb, var(--glow) 55%, transparent);
+    border-radius: 999px;
+    color: var(--glow);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
   .tagline {
-    margin-top: 4px;
+    margin-top: 12px;
     font-size: 19px;
     font-style: italic;
     color: var(--muted);

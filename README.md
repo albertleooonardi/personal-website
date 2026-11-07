@@ -23,6 +23,7 @@ This website introduces Albert Leonardi, a Machine Learning Engineer based in Ja
 | `/` | Introduction and interactive jellyfish ocean |
 | `/projects` | Selected projects |
 | `/projects/aether` | Aether case study, screenshots, and links |
+| `/projects/leo` | L.E.O. case study, screenshots, and links |
 | `/blog` | Personal biography, experience, education, and photos |
 
 ### Featured project: Aether
@@ -30,6 +31,12 @@ This website introduces Albert Leonardi, a Machine Learning Engineer based in Ja
 A weather application with rain-aware driving routes, live radar, and an AI assistant.
 
 [Live application](https://aether-wx.vercel.app) · [Source code](https://github.com/albertleooonardi/aether)
+
+### Featured project: L.E.O. (in progress)
+
+A local-first orchestrator that routes every task to the cheapest model that can do it well — across free, local, and paid LLMs. Still in progress and actively being built.
+
+[Source code](https://github.com/albertleooonardi/L.E.O)
 
 ## Built with
 
