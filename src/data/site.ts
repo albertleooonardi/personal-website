@@ -64,8 +64,8 @@ export const sources: Record<string, Source> = {
   leo: {
     name: 'L.E.O.',
     role: 'LLM Efficiency Orchestrator',
-    dates: '2026 · in progress',
-    summary: 'A local-first orchestrator that routes every task to the cheapest model that can do it well — still in progress and actively being built.',
+    dates: '2026 · open source',
+    summary: 'An open-source, local-first orchestrator you run yourself, routing every task to the cheapest model that can do it well — still actively being built.',
     href: '/projects/leo',
   },
 };

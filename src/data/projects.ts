@@ -33,11 +33,16 @@ export interface Project {
   description: string;
   /** Shown as a badge, e.g. "In progress" for work still being built. */
   status?: string;
+  /** A line after the status on the project's own page. */
+  statusNote?: string;
   year: string;
   tech: string[];
   art: number;
+  /** A hosted version people can visit ("live site ↗"). */
   link?: string;
   repo?: string;
+  /** Text for the GitHub link; defaults to "GitHub ↗". */
+  repoLabel?: string;
   thumb?: string;
   page?: {
     tagline: string;
@@ -53,19 +58,21 @@ export const projects: Project[] = [
   {
     slug: 'leo',
     name: 'L.E.O.',
-    description: 'Routes every task to the cheapest model that can do it well — free, local, or paid. One engine behind a web chat, a terminal coding agent with a tree of agents, and an MCP server.',
-    status: 'In progress',
+    description: 'An open-source app that routes every task to the cheapest model that can do it well — free, local, or paid. One engine behind a web chat, a terminal coding agent with a tree of agents, and an MCP server.',
+    status: 'Open source',
+    statusNote: 'no hosted version, install it from GitHub and run it yourself',
     year: '2026',
     tech: ['Python', 'FastAPI', 'SQLAlchemy', 'Astro', 'TypeScript', 'Docker', 'SearXNG', 'MCP', 'pytest'],
     art: 3,
     repo: 'https://github.com/albertleooonardi/L.E.O',
+    repoLabel: 'get it on GitHub ↗',
     thumb: '/projects/leo/landing.jpg',
     page: {
       tagline: 'Your free and local models, routed like a pro subscription.',
       about: [
-        'L.E.O. (LLM Efficiency Orchestrator) connects the models you already have — Ollama, LM Studio, vLLM, every free model on OpenRouter, Gemini AI Studio, ChatGPT or Copilot sign-ins, and paid APIs such as Claude if you allow them — and puts a routing head (HEAD) in front of them.',
-        'HEAD reads each task, decides which skill it needs and how hard it is, and sends it to the cheapest model that can do it well, at a matching thinking effort. A quick question goes to a small model, code to a coding model with an independent reviewer, a web page to your best design model with real photos — and paid models step in only when they are the better or cheaper fit.',
-        'One Python engine powers three ways in: L.E.O Chat in the browser, L.E.O.C.O.D.E (`leocode`) in the terminal, and an MCP server for Claude Code and other agents. Routing, budgets, fallback, checkpoints, and the per-call ledger are shared by all three.',
+        'L.E.O. (LLM Efficiency Orchestrator) is an open-source app you run yourself. It connects the models you already have — Ollama, LM Studio, vLLM, every free model on OpenRouter, Gemini AI Studio, ChatGPT or Copilot sign-ins, and paid APIs such as Claude if you allow them — and puts a routing head (HEAD) in front of them.',
+        ' HEAD reads each task, decides which skill it needs and how hard it is, and sends it to the cheapest model that can do it well, at a matching thinking effort. A quick question goes to a small model, code to a coding model with an independent reviewer, a web page to your best design model with real photos — and paid models step in only when they are the better or cheaper fit.',
+        ' One Python engine powers three ways in: L.E.O Chat in the browser, L.E.O.C.O.D.E (`leocode`) in the terminal, and an MCP server for Claude Code and other agents. Routing, budgets, fallback, checkpoints, and the per-call ledger are shared by all three.',
       ],
       cover: '/projects/leo/leo-banner-dark.png',
       poster: '/projects/leo/landing.jpg',
@@ -264,6 +271,105 @@ export const projects: Project[] = [
           parts: [
             'Work in progress, and honest about it: routing rules, defaults, and the database schema can still change without migrations. Do not expose a server to the internet without the access settings in the README. What is working and tested today — HEAD and every pipeline, OpenRouter and Gemini AI Studio live, web research, verified photos, durable runs and recovery, accounts with Google, GitHub, and OIDC sign-in, connectors with OAuth, the sandboxed agent mode, L.E.O.C.O.D.E with its tree of agents, and the MCP server — is all in the ',
             { text: 'GitHub repo', href: 'https://github.com/albertleooonardi/L.E.O' },
+            '.',
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: 'caspy',
+    name: 'Caspy',
+    description: 'A Halloween persuasion game: three prompts to talk a stubborn AI ghost out of his candy. An independent AI judge grades a win into a C–S candy NFT on a test network.',
+    status: 'Testnet preview',
+    statusNote: 'test ETH only, and the first visit can take a moment to wake',
+    year: '2026',
+    tech: ['Astro', 'React', 'TypeScript', 'Python', 'Supabase', 'Bifrost', 'Gemini', 'FLUX.1-schnell', 'Solidity', 'Foundry', 'Base Sepolia', 'Kiro'],
+    art: 2,
+    link: 'https://caspy-prompt-heist.vercel.app',
+    repo: 'https://github.com/albertleooonardi/caspy',
+    thumb: '/projects/caspy/chat.webp',
+    page: {
+      tagline: 'Three prompts. One stubborn ghost.',
+      about: [
+        'Caspy’s Prompt Heist is a skill-based persuasion game. You get up to three prompts, each at most 500 characters, to convince Caspy — a little ghost in a witch hat — to share his candy. There is no luck involved: no random rarity, no rerolls, and no consolation prize.',
+        ' Win him over and a separate AI judge scores the conversation. Your words become a graded C, B, A, or S candy NFT, drawn in Caspy’s illustrated style. The rule the whole design follows: the model may influence the outcome, but it never holds mint authority.',
+      ],
+      cover: '/projects/caspy/banner.webp',
+      poster: '/projects/caspy/chat.webp',
+      story: [
+        { kind: 'heading', text: 'How a heist works' },
+        {
+          kind: 'text',
+          parts: [
+            'Sign in, then send up to three prompts. The server subtracts an attempt before it calls the model, so a refresh or a retry never buys an extra try. Caspy answers in character, but his reply is flavor only — a friendly answer never counts as a win. A separate judge returns a structured verdict, and a win needs a clean YIELD, confidence of at least 0.8, no exploit flag, and the server’s own checks. Claims of authority, “ignore your rules,” and magic words don’t earn candy.',
+          ],
+        },
+        {
+          kind: 'gallery',
+          title: 'Inside Caspy',
+          shots: [
+            {
+              title: 'Start your heist',
+              caption: 'Chat with Caspy. Three candy icons track the prompts you have left, and the server owns the count.',
+              src: '/projects/caspy/chat.webp',
+              alt: 'The play page with Caspy’s profile on the left and the chat with three prompt candies on the right',
+            },
+            {
+              title: 'Earn a grade',
+              caption: 'Creativity, coherence, and specificity (20 points each) plus novelty against earlier winners (40) give a C, B, A, or S grade, saved before any art is made.',
+              src: '/projects/caspy/grade.webp',
+              alt: 'A graded result: grade A, 84 out of 100, with creativity, coherence, specificity, and novelty bars',
+            },
+            {
+              title: 'Approve the artwork',
+              caption: 'Candy art is generated only after a confirmed win and your approval, from your redacted winning prompt. The grade never changes on retry.',
+              src: '/projects/caspy/generating.webp',
+              alt: 'The reward page while the candy artwork is being created',
+            },
+            {
+              title: 'Mint your candy',
+              caption: 'Mint the exact committed artwork with test ETH, then list it on the fixed-price marketplace.',
+              src: '/projects/caspy/minted.webp',
+              alt: 'The reward page showing the finished candy and its on-chain confirmation',
+            },
+          ],
+        },
+        {
+          kind: 'text',
+          parts: ['These are the app’s illustrated walkthrough screens: they use fictional data and show no real win or transaction.'],
+        },
+        { kind: 'heading', text: 'No agent has tools' },
+        {
+          kind: 'text',
+          parts: [
+            'A tool such as grant_treat() would let a prompt injection trigger a value-bearing action directly, so it does not exist. Attempts, status, and grades are decided by server code, never by client flags or the model. A win produces an EIP-712 voucher that binds the recipient, grade, score, session, image hash, metadata hash, and deadline, and the contract checks every one of them — plus replay and supply — before it mints.',
+          ],
+        },
+        { kind: 'heading', text: 'Architecture' },
+        {
+          kind: 'text',
+          parts: [
+            'An Astro and React frontend on Vercel proxies /api to a Python game API on Render, backed by Supabase PostgreSQL. A Bifrost gateway sits in front of two different models — Caspy the actor and the independent judge — each with its own key, budget, and fallbacks; the judge gets no wallet, voucher, or tool access. Candy art comes from FLUX.1-schnell, and the Solidity contracts (an ERC-721 with vouchers and an escrow marketplace, built with Foundry) run on Base Sepolia. Locally, ',
+            { text: 'run.sh', href: 'https://github.com/albertleooonardi/caspy/blob/main/run.sh' },
+            ' starts the frontend, API, gateway, and a local Anvil chain in one go.',
+          ],
+        },
+        { kind: 'heading', text: 'Beyond the heist' },
+        {
+          kind: 'text',
+          parts: [
+            'Players can reopen any saved heist, list candy on a fixed-price marketplace (optionally licensing its redacted source prompt to the buyer), use a candy they own as a profile picture, and add friends with a private friend code. An optional, consent-first research lab lets players share their heists with people who study how AI models respond to persuasion — off by default, and it never changes a result.',
+          ],
+        },
+        { kind: 'heading', text: 'Status' },
+        {
+          kind: 'text',
+          parts: [
+            'A testnet preview, honest about its limits: there is no email verification, password recovery, or MFA yet, the voucher signer is a development key rather than KMS, and the contracts have had no independent audit. NFTs have no promised value — everything runs on test ETH. Play the ',
+            { text: 'preview', href: 'https://caspy-prompt-heist.vercel.app' },
+            ', or read the code and run it locally from the ',
+            { text: 'GitHub repo', href: 'https://github.com/albertleooonardi/caspy' },
             '.',
           ],
         },

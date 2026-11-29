@@ -32,7 +32,7 @@ const host = project.link && isExternal(project.link) ? new URL(project.link).ho
     <header>
       <a class="back" href="/projects">← Projects</a>
       <h1>{project.name}</h1>
-      {project.status && <p class="status">{project.status} — still in progress, actively being built</p>}
+      {project.status && <p class="status">{project.statusNote ? `${project.status} — ${project.statusNote}` : project.status}</p>}
       <p class="tagline">{page.tagline}</p>
       <p class="about"><Parts parts={page.about} /></p>
       {
@@ -42,7 +42,7 @@ const host = project.link && isExternal(project.link) ? new URL(project.link).ho
               <a class="ink-link" href={project.link} target="_blank" rel="noopener noreferrer">live site ↗</a>
             )}
             {project.repo && (
-              <a class="ink-link" href={project.repo} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="ink-link" href={project.repo} target="_blank" rel="noopener noreferrer">{project.repoLabel ?? 'GitHub ↗'}</a>
             )}
           </p>
         )

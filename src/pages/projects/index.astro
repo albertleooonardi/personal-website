@@ -46,7 +46,7 @@ import { isExternal, projectHref, projects } from '../../data/projects';
                       </a>
                     )}
                     {p.repo && (
-                      <a class="ink-link" href={p.repo} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                      <a class="ink-link" href={p.repo} target="_blank" rel="noopener noreferrer">{p.repoLabel ?? 'GitHub ↗'}</a>
                     )}
                   </p>
                 )}
