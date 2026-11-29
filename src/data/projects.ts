@@ -58,11 +58,11 @@ export const projects: Project[] = [
   {
     slug: 'leo',
     name: 'L.E.O.',
-    description: 'An open-source app that brings your accounts, API providers, and local models into one workspace, routes every task to the cheapest model that can do it well, and coordinates a tree of coding agents in your terminal.',
+    description: 'An open-source app that brings your accounts, API providers, and local models into one workspace, routes every task to the cheapest model that can do it well, searches the web, browses safely, and coordinates a tree of coding agents in your terminal.',
     status: 'Open source',
     statusNote: 'no hosted version, install it from GitHub and run it yourself',
     year: '2026',
-    tech: ['Python', 'FastAPI', 'SQLAlchemy', 'SQLite', 'Astro', 'TypeScript', '9Router', 'Docker', 'SearXNG', 'MCP', 'pytest'],
+    tech: ['Python', 'FastAPI', 'SQLAlchemy', 'SQLite', 'Astro', 'TypeScript', '9Router', 'SearXNG', 'Playwright MCP', 'Docker', 'MCP', 'pytest'],
     art: 3,
     repo: 'https://github.com/albertleooonardi/L.E.O',
     repoLabel: 'get it on GitHub ↗',
@@ -70,7 +70,7 @@ export const projects: Project[] = [
     page: {
       tagline: 'Your models. One place to think, build, and code.',
       about: [
-        'L.E.O. (LLM Efficiency Orchestrator) is an open-source app you run yourself. It brings the models you already have into one workspace — account sign-ins such as ChatGPT (Codex), GitHub Copilot, and Kiro; API keys for OpenRouter, Gemini, OpenAI, Anthropic, and others; and local or custom endpoints — then routes the work, tracks usage, and coordinates agents.',
+        'L.E.O. (LLM Efficiency Orchestrator) is an open-source app you run yourself. It brings the models you already have into one workspace — account sign-ins such as ChatGPT (Codex), GitHub Copilot, and Kiro; API keys for OpenRouter, Gemini, OpenAI, Anthropic, and others; and local or custom endpoints — then routes the work, searches the web, browses safely, and tracks every call. It runs on macOS, Linux, Windows (through WSL2), or a server with Docker.',
         ' Use Chat for questions, research, and page previews, and L.E.O.C.O.D.E for coding in your terminal. Both share routing, fallback, budgets, and a per-call usage ledger. 9Router manages the provider connections; L.E.O. handles the orchestration.',
       ],
       cover: '/projects/leo/leo-banner-dark.png',
@@ -88,6 +88,43 @@ export const projects: Project[] = [
           kind: 'text',
           parts: [
             'Everything starts in Settings → Models → Connect provider. Sign in to a supported account, paste an API key and pick models from the catalog, or point L.E.O. at a local or custom server. Sign-ins and keys go through your own 9Router — one loopback-only process per user in the personal install, one container per user when hosted with Docker — while local endpoints are called directly. OpenRouter starts with Free only selected, and paid models stay off until you turn on Allow paid API usage.',
+          ],
+        },
+        { kind: 'heading', text: 'Search, a browser, and connectors' },
+        {
+          kind: 'text',
+          parts: [
+            'Setup now installs two extras that run next to the app, with nothing to configure. A pinned SearXNG gives Chat web search: it searches only when a request needs current information (or when you turn on Search for one message), reads the top pages, and cites them — the search itself costs no model tokens. A headless Chromium (Playwright MCP) gives Chat and `leocode` a real browser as the built-in Browser connector. Each chat run and each `leocode` process gets its own private session. Looking at pages is allowed, clicking and typing ask first, and running code on your computer or uploading your files is not offered at all. Its traffic goes through an egress proxy that opens public addresses only, refusing localhost, your computer’s own addresses, and private networks.',
+          ],
+        },
+        {
+          kind: 'text',
+          parts: [
+            'Any remote MCP server can be added by URL, and Settings → Connectors suggests fourteen: five documentation sources that need no account (Context7, DeepWiki, Microsoft Learn, Cloudflare Docs, Hugging Face) and nine apps that sign in with your own account (Notion, Linear, Sentry, Atlassian, Vercel, Supabase, Stripe, Canva, Figma), marked not tested yet until they are verified with a real account.',
+          ],
+        },
+        {
+          kind: 'gallery',
+          title: 'Search, browser, and connectors',
+          shots: [
+            {
+              title: 'Built-in web search',
+              caption: 'A fresh install searches through the bundled SearXNG with nothing to configure. Entering an address switches to your own.',
+              src: '/projects/leo/settings-search.webp',
+              alt: 'Settings → Web search using the built-in search, with When needed, pages to read, and a Test search button',
+            },
+            {
+              title: 'The Browser connector',
+              caption: 'Built-in and connected, with its address shown without the per-launch secret. Looking tools start at Allow, tools that act on a page at Ask.',
+              src: '/projects/leo/settings-browser.webp',
+              alt: 'The built-in Browser connector with 22 tools, each set to Allow or Ask',
+            },
+            {
+              title: 'Suggested connectors',
+              caption: 'One click adds a remote MCP server. Documentation sources need no account; sign-in services show not tested yet.',
+              src: '/projects/leo/settings-connectors.webp',
+              alt: 'Settings → Connectors with the Suggested list: Context7, DeepWiki, Microsoft Learn, Cloudflare Docs, Hugging Face, and Notion',
+            },
           ],
         },
         {
@@ -149,7 +186,7 @@ export const projects: Project[] = [
         {
           kind: 'text',
           parts: [
-            'L.E.O.C.O.D.E uses tree-structural agentic task management (TSATM) to separate coordination from execution. A strong root plans and reviews, a standard manager delegates and reviews on three-level trees, and light workers edit files and run tests — the strengths you have enabled decide how deep the tree goes, and a single-tier setup simply works alone. Roles are enforced by tools, not prompts: parents can only read, delegate, and review. Each report comes with the evidence the engine recorded (files written, commands and exit codes), a rejected task gets one retry and then a stronger model, and anything still unfinished is listed at the end. The CLI asks before edits and commands, keeps transcripts on your computer, and only syncs usage totals.',
+            'L.E.O.C.O.D.E uses tree-structural agentic task management (TSATM) to separate coordination from execution. A strong root plans and reviews, a standard manager delegates and reviews on three-level trees, and light workers edit files and run tests — the strengths you have enabled decide how deep the tree goes, and a single-tier setup simply works alone. Roles are enforced by tools, not prompts: parents can only read, delegate, and review. Each report comes with the evidence the engine recorded (files written, commands and exit codes), a rejected task gets one retry and then a stronger model, and anything still unfinished is listed at the end. The CLI asks before edits and commands, keeps transcripts on your computer, and only syncs usage totals. Chat connectors, including the built-in Browser, work in `leocode` too.',
           ],
         },
         {
@@ -213,7 +250,7 @@ export const projects: Project[] = [
         {
           kind: 'text',
           parts: [
-            'The latest recorded audit (11 November 2026): 426 automated tests passed, with 9 optional Docker sandbox tests skipped. Native tool calls passed live through 9Router for Codex, Grok, and three OpenRouter models. A live root → manager → worker tree completed across three tiers and passed all 8 structural checks, and the code it wrote passed 6 worker tests and 2 independent acceptance tests. When Gemma was rate-limited, Nemotron took over and answered; a run that hit its budget resumed after one extension without repeating worker calls. See the ',
+            'The latest routing audit ran on 11 November 2026, and search, the browser, and connectors were checked on 27–28 November. The automated suite now has 632 tests passing, with 42 optional live tests skipped. An opt-in live test of the agent browser passed 26 checks on macOS — it opens public pages and refuses this computer, its other addresses, private networks, local files, and redirects to them — and the Docker version passed 7, refusing the Docker host, other containers, cloud metadata, and private ranges. On a fresh clone, setup installed search and the browser, a test search returned results, and the browser opened example.com but was refused 127.0.0.1:8000. Native tool calls passed live through 9Router for Codex, Grok, and three OpenRouter models. A live root → manager → worker tree completed across three tiers and passed all 8 structural checks, and the code it wrote passed 6 worker tests and 2 independent acceptance tests. When Gemma was rate-limited, Nemotron took over and answered; a run that hit its budget resumed after one extension without repeating worker calls. See the ',
             { text: 'full QA report', href: 'https://github.com/albertleooonardi/L.E.O/blob/main/docs/qa/algorithm-verification-2026-11-11.md' },
             '.',
           ],
@@ -221,7 +258,7 @@ export const projects: Project[] = [
         {
           kind: 'text',
           parts: [
-            'Two policy defects remain, and the audit reproduces both: a pinned reviewer can review its own answer, and an insufficient light specialist can outrank a stronger fallback model. The live tree used 92,389 tokens for a small task, so its efficiency against a single strong model is still unproven.',
+            'Two policy defects remain, and the audit reproduces both: a pinned reviewer can review its own answer, and an insufficient light specialist can outrank a stronger fallback model. The live tree used 92,389 tokens for a small task, so its efficiency against a single strong model is still unproven. The Windows guide and the nine sign-in connectors have not been verified on real hardware or accounts yet.',
           ],
         },
         { kind: 'heading', text: 'Earlier benchmarks' },
@@ -240,14 +277,20 @@ export const projects: Project[] = [
         {
           kind: 'text',
           parts: [
-            'For personal use you need Node.js 24 LTS and uv (WSL2 on Windows). Clone the repo and run `./start.sh`: the first launch installs the Python environment, builds the app, installs a pinned local 9Router, and adds the `leocode` command — no Docker or database service needed. Open 127.0.0.1:8000, create your account, and connect a model; then run `leocode` in any project, or install it with `npm install -g leo-orchestrator`. Your data stays in a private `.leo/` folder on your machine, though prompts still go to the providers you choose. To host it for several people, Docker Compose adds PostgreSQL, SearXNG, and server sandboxes.',
+            'On macOS or Linux you need Node.js 24 LTS and uv; on Windows, a step-by-step Windows guide in the repo sets it up in WSL2 (Ubuntu) from a fresh PC. Clone the repo and run `./start.sh`: the first launch installs the Python environment, builds the app, installs a pinned local 9Router, downloads web search and the agent browser, and adds the `leocode` command — no Docker or database service needed. Open 127.0.0.1:8000, create your account, and connect a model; then run `leocode` in any project. To use `leocode` from PowerShell instead, install it with `uv tool install`, or use the npm launcher (`npm install -g leo-orchestrator`). Your data stays in a private `.leo/` folder on your machine, though prompts still go to the providers you choose.',
+          ],
+        },
+        {
+          kind: 'text',
+          parts: [
+            'To host it for several people, Docker Compose runs the API, worker, PostgreSQL, SearXNG, and server sandboxes, with web search working out of the box. The agent browser is optional there and runs in its own container with no direct internet access. Docker runs only the server: install `leocode` separately on each computer that uses it.',
           ],
         },
         { kind: 'heading', text: 'Status' },
         {
           kind: 'text',
           parts: [
-            'Experimental and under active development. Chat, the CLI, managed model connections, research, usage tracking, and checkpoint recovery have test coverage, but live verification is a sample, not a guarantee for every provider or task, and there are no database migrations yet. Next up: enforce reviewer independence, fix insufficient-tier fallback ranking, benchmark TSATM against a flat agent, and add migrations before shared deployments. L.E.O. is MIT-licensed — use, modify, and redistribute it from the ',
+            'Experimental and under active development. Chat, the CLI, managed model connections, research, the agent browser, usage tracking, and checkpoint recovery have test coverage, but live verification is a sample, not a guarantee for every provider or task, and there are no database migrations yet. Next up: enforce reviewer independence, fix insufficient-tier fallback ranking, benchmark TSATM against a flat agent, and add migrations before shared deployments. L.E.O. is MIT-licensed — use, modify, and redistribute it from the ',
             { text: 'GitHub repo', href: 'https://github.com/albertleooonardi/L.E.O' },
             '.',
           ],
