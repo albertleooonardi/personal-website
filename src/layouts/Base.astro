@@ -13,7 +13,7 @@ const desktop = '(min-width: 1024px) and (hover: hover) and (prefers-reduced-mot
 interface Props {
   title?: string;
   description?: string;
-  /** The home page shows the photo sharp; everywhere else it is frosted. */
+  /** Home on desktop shows the photo sharp; everywhere else it is frosted. */
   clear?: boolean;
 }
 
@@ -25,6 +25,7 @@ const pageTitle = title ? `${title} / ${site.name}` : site.name;
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <PageChange />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -37,14 +38,13 @@ const pageTitle = title ? `${title} / ${site.name}` : site.name;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <meta name="generator" content={Astro.generator} />
     <!-- Wait for the whole page before the page change starts, so nothing is missing from it. -->
-    <link rel="expect" href="#page" blocking="render" media={desktop} />
-    <PageChange />
+    <link rel="expect" href="#page" blocking="render" media="(prefers-reduced-motion: no-preference)" />
   </head>
   <body>
     <div class:list={['scene', { clear }]}>
       <img
         src="/about/albert-golden-hour.webp"
-        alt={clear ? 'Albert in sunglasses among sunlit rocks' : ''}
+        alt=""
         width="1200"
         height="1600"
         fetchpriority={clear ? 'high' : 'auto'}
@@ -125,12 +125,20 @@ const pageTitle = title ? `${title} / ${site.name}` : site.name;
     from { opacity: 0; }
   }
 
-  /* On phones the photo rides up, so the face clears the first panel. */
+  /* On phones the photo is a card on Home, so here it is always frosted. It
+     reaches under Safari's toolbar and fades out, so it never ends in a line. */
   @media (max-width: 1023px) {
+    .scene {
+      bottom: auto;
+      height: 100lvh;
+      mask-image: linear-gradient(#000 60%, transparent);
+    }
+
     .clear img {
-      top: -18lvh;
-      height: 118lvh;
-      object-position: 42% 50%;
+      inset: -40px;
+      width: calc(100% + 80px);
+      height: calc(100% + 80px);
+      filter: grayscale(1) brightness(1.45) contrast(0.92) blur(18px);
     }
   }
 </style>

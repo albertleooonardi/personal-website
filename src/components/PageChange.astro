@@ -1,8 +1,18 @@
 ---
 // Tells the page-change animation in global.css which way the visitor is
 // heading. Runs in the head, because the new page must know before it paints.
+//
+// The switch that allows the animation sits in the page itself: in global.css
+// it sometimes arrived too late, and the browser skipped the animation.
 ---
 
+<style is:inline>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+</style>
 <script is:inline>
   addEventListener('pagereveal', (event) => {
     if (!event.viewTransition) return;
@@ -11,7 +21,7 @@
       const parts = new URL(url).pathname.split('/').filter(Boolean);
       return order.indexOf(parts[0] || '') * 10 + parts.length;
     };
-    const from = window.navigation?.activation?.from?.url;
+    const from = window.navigation?.activation?.from?.url || document.referrer;
     document.documentElement.dataset.pageChange = from && place(from) > place(location.href) ? 'back' : 'forward';
   });
 </script>

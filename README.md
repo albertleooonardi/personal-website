@@ -19,7 +19,7 @@ A compact, black and white portfolio built with Astro and [ObsidianUI](https://w
 | React | ObsidianUI components; hover cards and desktop effects ship JavaScript |
 | Tailwind CSS | Component styling and theme tokens |
 | ObsidianUI (MIT) | Discover button, badge, and hover card; on desktop also the liquid-metal frame, flip text, hover pictures, entrance motion, and smooth scroll |
-| View Transitions | Page-change animation (`PageChange.astro` and `global.css`); a quick fade on phones |
+| View Transitions | Page-change animation (`PageChange.astro` and `global.css`), on desktop and phones |
 | Geist | Typography, served locally through Fontsource |
 
 To add another ObsidianUI component:
@@ -66,7 +66,7 @@ The static website is generated in `dist/`. To inspect that build locally:
 npm run preview
 ```
 
-The generated `dist/` directory can be deployed to a host that serves static websites. Before deployment, replace the placeholder domain in `astro.config.mjs` and `src/data/site.ts` with the final website URL.
+The generated `dist/` directory can be deployed to a host that serves static websites. If the website address changes, update it in `astro.config.mjs` and `src/data/site.ts`.
 
 ## Customizing the content
 

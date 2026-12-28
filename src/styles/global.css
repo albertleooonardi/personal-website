@@ -193,13 +193,10 @@
 }
 
 /* ── Page changes ──────────────────────────────────────── */
-/* Phones get a quick cross-fade. On desktop the old page mists over like cold
-   glass while the new one wipes in softly, from the right going forward and
-   from the left going back. The menu and frame stay put, and the menu's black
+/* The old page mists over like cold glass while the new one wipes in softly,
+   from the right going forward and from the left going back. The menu and frame stay put, and the menu's black
    pill slides to the new page. */
-@view-transition {
-  navigation: auto;
-}
+/* PageChange.astro turns this on. */
 
 /* How far the new page has wiped in, 0 to 1. */
 @property --wipe {
@@ -213,7 +210,7 @@
   animation-duration: 0.2s;
 }
 
-@media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   html { --wipe-angle: 285deg; }
   html[data-page-change='back'] { --wipe-angle: 105deg; }
 
@@ -238,6 +235,26 @@
     animation: page-wipe 0.9s cubic-bezier(0.45, 0, 0.2, 1) both;
   }
 
+  /* Phones: the same look from a sliding mask and a lighter blur, which is
+     less work and does not rely on animating a custom property. */
+  @media (max-width: 1023px) {
+    ::view-transition-old(root) {
+      animation: page-mist-light 0.75s ease-out both;
+    }
+
+    ::view-transition-new(root) {
+      mask-image: linear-gradient(90deg, transparent 40%, #000 60%);
+      mask-size: 250% 100%;
+      animation: page-slide 0.75s cubic-bezier(0.45, 0, 0.2, 1) both;
+    }
+
+    html[data-page-change='back']::view-transition-new(root) {
+      mask-image: linear-gradient(270deg, transparent 40%, #000 60%);
+      animation-direction: reverse;
+      animation-timing-function: cubic-bezier(0.8, 0, 0.55, 1);
+    }
+  }
+
   ::view-transition-group(edge) { z-index: 1; }
   ::view-transition-group(site-nav) { z-index: 2; }
   ::view-transition-group(nav-pill) { z-index: 3; }
@@ -245,6 +262,15 @@
 
 @keyframes page-mist {
   to { filter: blur(22px) brightness(1.35); }
+}
+
+@keyframes page-mist-light {
+  to { filter: blur(12px) brightness(1.3); }
+}
+
+@keyframes page-slide {
+  from { mask-position: 0 0; }
+  to { mask-position: 100% 0; }
 }
 
 @keyframes page-wipe {
@@ -259,10 +285,6 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  @view-transition {
-    navigation: none;
   }
 }
 
