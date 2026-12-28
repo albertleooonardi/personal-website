@@ -14,29 +14,27 @@ export interface Source {
 
 export const site = {
   name: 'Albert Leonardi',
-  title: "Ciao! I'm Albert Leonardi.",
   role: 'Machine Learning Engineer',
   focus: 'I build AI automation, data pipelines, and production ML systems.',
   description: 'Albert Leonardi, machine learning engineer in Jakarta, Indonesia, building AI automation, data pipelines, and production ML systems.',
   url: 'https://example.com',
-  quote: ['in the deep,', 'even the soft things shine'],
-  /** Shown under the hero and in the mobile menu, e.g. { label: 'github', href: 'https://github.com/…' }. */
+  /** Shown on the home and blog pages, e.g. { label: 'GitHub', href: 'https://github.com/…' }. */
   socials: [
-    { label: 'github', href: 'https://github.com/albertleooonardi' },
-    { label: 'linkedin', href: 'https://www.linkedin.com/in/albert-leonardi/' },
+    { label: 'GitHub', href: 'https://github.com/albertleooonardi' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/albert-leonardi/' },
   ] as { label: string; href: string }[],
   /** Linked from the gallery once it has works. */
   instagram: '',
 };
 
-// Hover cards for names in the hero. Wrap a name in <Cited source="key"> on
-// the home page and add the key here to give it a card.
+// People and places behind the hover cards on the home page, and the
+// timeline on the blog page.
 export const sources: Record<string, Source> = {
   // Background from Albert’s public LinkedIn profile, reviewed October 2026.
   cpi: {
     name: 'Charoen Pokphand Indonesia',
     role: 'Machine Learning Engineer',
-    dates: 'May 2026–present',
+    dates: '2025–present',
     summary: 'Building AI automation, data infrastructure, and real-time web applications with FastAPI, n8n, Airflow, Kafka, and Next.js.',
     href: 'https://www.linkedin.com/in/albert-leonardi/',
   },

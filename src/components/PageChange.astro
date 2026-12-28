@@ -1,0 +1,17 @@
+---
+// Tells the page-change animation in global.css which way the visitor is
+// heading. Runs in the head, because the new page must know before it paints.
+---
+
+<script is:inline>
+  addEventListener('pagereveal', (event) => {
+    if (!event.viewTransition) return;
+    const order = ['', 'projects', 'blog'];
+    const place = (url) => {
+      const parts = new URL(url).pathname.split('/').filter(Boolean);
+      return order.indexOf(parts[0] || '') * 10 + parts.length;
+    };
+    const from = window.navigation?.activation?.from?.url;
+    document.documentElement.dataset.pageChange = from && place(from) > place(location.href) ? 'back' : 'forward';
+  });
+</script>
