@@ -1,48 +1,136 @@
 ---
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
+import PageChange from '../components/PageChange.astro';
+import { LiquidMetal } from '../components/block/liquid-metal';
+import { SmoothScroll } from '../components/block/smooth-scroll';
 import { site } from '../data/site';
-import PageMotion from '../components/PageMotion.astro';
+
+// ObsidianUI's effects are for desktop. Phones, and anyone who asks for less
+// motion, never download them.
+const desktop = '(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)';
 
 interface Props {
   title?: string;
   description?: string;
-  /** Fixed, non-scrolling page (the ocean). */
-  still?: boolean;
+  /** The home page shows the photo sharp; everywhere else it is frosted. */
+  clear?: boolean;
 }
 
-const { title, description = site.description, still = false } = Astro.props;
+const { title, description = site.description, clear = false } = Astro.props;
 const pageTitle = title ? `${title} / ${site.name}` : site.name;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark" class:list={{ still }}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta name="theme-color" content="#070c12" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#c4c4c4" />
+    <!-- Browsers hold on to old icons: raise the number when the icon changes. -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <meta name="generator" content={Astro.generator} />
-    <PageMotion />
+    <!-- Wait for the whole page before the page change starts, so nothing is missing from it. -->
+    <link rel="expect" href="#page" blocking="render" media={desktop} />
+    <PageChange />
   </head>
   <body>
+    <div class:list={['scene', { clear }]}>
+      <img
+        src="/about/albert-golden-hour.webp"
+        alt={clear ? 'Albert in sunglasses among sunlit rocks' : ''}
+        width="1200"
+        height="1600"
+        fetchpriority={clear ? 'high' : 'auto'}
+      />
+    </div>
+    <div class="edge" aria-hidden="true">
+      <LiquidMetal client:media={desktop} colorBack="#9a9a9a" colorTint="#ffffff" speed={0.45} repetition={9} distortion={0.25} />
+    </div>
+    {!clear && <SmoothScroll client:media={desktop} />}
     <Nav />
-    <div id="page-content"><slot /></div>
-    <script>
-      import '../scripts/motion';
-    </script>
+    <div id="page"><slot /></div>
   </body>
 </html>
 
-<style is:global>
-  html.still,
-  html.still body {
-    height: 100dvh;
+<style>
+  .scene {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
     overflow: hidden;
-    overscroll-behavior: none;
+    background: var(--background);
+  }
+
+  img {
+    position: absolute;
+    inset: -40px;
+    width: calc(100% + 80px);
+    max-width: none;
+    height: calc(100% + 80px);
+    object-fit: cover;
+    object-position: 50% 62%;
+    filter: grayscale(1) brightness(1.45) contrast(0.92) blur(18px);
+  }
+
+  .clear img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: grayscale(1) brightness(1.45) contrast(0.92);
+  }
+
+  /* A liquid-metal frame around the window, desktop only. */
+  .edge {
+    display: none;
+  }
+
+  @media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .edge {
+      --w: 10px;
+      --r: 24px;
+      --corner: transparent calc(var(--r) - 0.5px), #000 var(--r);
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: block;
+      background: #b4b4b4;
+      filter: grayscale(1);
+      pointer-events: none;
+      view-transition-name: edge;
+      mask:
+        linear-gradient(#000 0 0) top / 100% var(--w),
+        linear-gradient(#000 0 0) bottom / 100% var(--w),
+        linear-gradient(#000 0 0) left / var(--w) 100%,
+        linear-gradient(#000 0 0) right / var(--w) 100%,
+        radial-gradient(circle at 100% 100%, var(--corner)) left var(--w) top var(--w) / var(--r) var(--r),
+        radial-gradient(circle at 0 100%, var(--corner)) right var(--w) top var(--w) / var(--r) var(--r),
+        radial-gradient(circle at 100% 0, var(--corner)) left var(--w) bottom var(--w) / var(--r) var(--r),
+        radial-gradient(circle at 0 0, var(--corner)) right var(--w) bottom var(--w) / var(--r) var(--r);
+      mask-repeat: no-repeat;
+    }
+
+    .edge :global(canvas) {
+      animation: metal-in 0.6s ease-out;
+    }
+  }
+
+  @keyframes metal-in {
+    from { opacity: 0; }
+  }
+
+  /* On phones the photo rides up, so the face clears the first panel. */
+  @media (max-width: 1023px) {
+    .clear img {
+      top: -18lvh;
+      height: 118lvh;
+      object-position: 42% 50%;
+    }
   }
 </style>

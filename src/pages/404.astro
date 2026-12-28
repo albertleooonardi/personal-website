@@ -1,33 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import { DiscoverButton } from '../components/block/discover-button';
 ---
 
 <Base title="Not found">
-  <main class="lost">
-    <p class="quiet">nothing down here.<span class="caret" aria-hidden="true"></span></p>
-    <h1>This page doesn't exist.</h1>
-    <p><a class="ink-link" href="/">Back to the ocean</a></p>
+  <main class="column">
+    <div class="frost panel">
+      <h1 class="font-semibold">This page doesn’t exist</h1>
+      <p class="quiet" style="margin-bottom: 18px">The link may be old, or the address mistyped.</p>
+      <DiscoverButton className="compact" label="Go home" href="/" />
+    </div>
   </main>
 </Base>
-
-<style>
-  .lost {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 16px;
-    min-height: 100dvh;
-    padding: 0 var(--rail);
-  }
-
-  .quiet {
-    font-size: 13px;
-    opacity: 0.6;
-  }
-
-  h1 {
-    font-family: var(--font-serif);
-    font-size: 28px;
-    font-weight: 500;
-  }
-</style>

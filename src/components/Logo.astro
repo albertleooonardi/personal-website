@@ -1,0 +1,19 @@
+---
+// Albert Leonardi's logo: a triangle for the A beside a solid L. It takes the
+// text color. `public/favicon.svg` and the files in `brand/` use the same shapes.
+interface Props {
+  height?: number;
+}
+
+const { height = 20 } = Astro.props;
+---
+
+<svg viewBox="6 16 88 68" width={(height * 88) / 68} height={height} fill="currentColor" aria-hidden="true">
+  <path d="M6 84 46 16V84ZM54 16H72V67H94V84H54Z"></path>
+</svg>
+
+<style>
+  svg {
+    flex: none;
+  }
+</style>

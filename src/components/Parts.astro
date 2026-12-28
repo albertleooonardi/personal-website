@@ -1,5 +1,6 @@
 ---
-// Renders a run of text with inline links, as used in project write-ups.
+// Renders a run of text with inline links and `code`, as used in project
+// write-ups.
 import { isExternal, type Part } from '../data/projects';
 
 interface Props {
@@ -7,12 +8,15 @@ interface Props {
 }
 
 const { parts } = Astro.props;
+
+// Odd pieces sit between backticks.
+const pieces = (text: string) => text.split('`');
 ---
 
 {
   parts.map((part) =>
     typeof part === 'string' ? (
-      part
+      pieces(part).map((piece, i) => (i % 2 ? <code class="code">{piece}</code> : piece))
     ) : (
       <a
         class="ink-link"

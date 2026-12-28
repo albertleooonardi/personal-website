@@ -3,8 +3,10 @@ import Base from '../../layouts/Base.astro';
 import NightArt from '../../components/NightArt.astro';
 import Parts from '../../components/Parts.astro';
 import ProjectPager from '../../components/ProjectPager.astro';
+import { Badge } from '../../components/ui/badge';
+import { DiscoverButton } from '../../components/block/discover-button';
 import StoryGallery from '../../components/StoryGallery.astro';
-import { isExternal, projects, type Project } from '../../data/projects';
+import { isExternal, projects, type Part, type Project, type StoryBlock } from '../../data/projects';
 
 export function getStaticPaths() {
   return projects.filter((p) => p.page).map((project) => ({ params: { slug: project.slug }, props: { project } }));
@@ -20,85 +22,86 @@ const withPages = projects.filter((p) => p.page);
 const index = withPages.findIndex((p) => p.slug === project.slug);
 const prev = withPages[(index - 1 + withPages.length) % withPages.length];
 const next = withPages[(index + 1) % withPages.length];
-const host = project.link && isExternal(project.link) ? new URL(project.link).hostname.replace(/^www\./, '') : null;
+
+// Each heading starts a section: its text goes beside the heading, and its
+// pictures go below.
+const sections: { title?: string; text: Part[][]; media: StoryBlock[] }[] = [];
+for (const block of page.story ?? []) {
+  if (block.kind === 'heading') sections.push({ title: block.text, text: [], media: [] });
+  else {
+    if (!sections.length) sections.push({ text: [], media: [] });
+    const section = sections[sections.length - 1];
+    if (block.kind === 'text') section.text.push(block.parts);
+    else section.media.push(block);
+  }
+}
 ---
 
 <Base title={project.name} description={page.tagline}>
-  <div class="cover" data-cover>
-    <NightArt seed={project.art * 7 + 3} src={page.cover} width={2400} height={560} variant="meadow" eager />
-  </div>
-
-  <main class="case" data-slug={project.slug}>
-    <header>
-      <a class="back" href="/projects">← Projects</a>
-      <h1>{project.name}</h1>
-      {project.status && <p class="status">{project.statusNote ? `${project.status} — ${project.statusNote}` : project.status}</p>}
-      <p class="tagline">{page.tagline}</p>
-      <p class="about"><Parts parts={page.about} /></p>
-      {
-        (host || project.repo) && (
-          <p class="site">
-            {host && (
-              <a class="ink-link" href={project.link} target="_blank" rel="noopener noreferrer">live site ↗</a>
-            )}
-            {project.repo && (
-              <a class="ink-link" href={project.repo} target="_blank" rel="noopener noreferrer">{project.repoLabel ?? 'GitHub ↗'}</a>
-            )}
-          </p>
-        )
-      }
-      {project.tech.length > 0 && (
+  <main class="column wide">
+    <header class="frost panel intro">
+      <div class="info">
+        <a class="ink-link quiet" href="/projects">All projects</a>
+        <div>
+          <div class="name">
+            <h1 class="font-semibold">{project.name}</h1>
+            {project.status && <Badge variant="outline">{project.status}</Badge>}
+          </div>
+          <p>{page.tagline}</p>
+        </div>
+        <p class="quiet"><Parts parts={page.about} /></p>
+        {project.statusNote && <p class="quiet">{project.statusNote.charAt(0).toUpperCase() + project.statusNote.slice(1)}.</p>}
+        <div class="actions">
+          {project.link && <DiscoverButton className="compact" label="Live site" href={project.link} external={isExternal(project.link)} />}
+          {project.repo && <DiscoverButton className="compact" label="GitHub" href={project.repo} external />}
+        </div>
         <ul class="tech" aria-label="Technologies">
-          {project.tech.map((name) => <li>{name}</li>)}
+          {project.tech.map((name) => <li><Badge variant="secondary">{name}</Badge></li>)}
         </ul>
-      )}
+      </div>
+
+      <div class="poster mono">
+        {
+          page.video ? (
+            <video src={page.video} poster={page.poster} autoplay muted loop playsinline preload="metadata" aria-label={`${project.name} demo`} data-motion-video />
+          ) : (
+            <NightArt seed={project.art} src={page.poster} alt={`${project.name}, ${page.tagline}`} width={1600} height={900} label={page.poster ? undefined : project.name} eager />
+          )
+        }
+      </div>
     </header>
 
-    <div class="poster">
-      {
-        page.video ? (
-          <video src={page.video} poster={page.poster} autoplay muted loop playsinline preload="metadata" aria-label={`${project.name} demo`} data-motion-video />
-        ) : (
-          <NightArt
-            seed={project.art}
-            src={page.poster}
-            alt={`${project.name}, ${page.tagline}`}
-            width={1600}
-            height={900}
-            label={page.poster ? undefined : project.name}
-            eager
-          />
-        )
-      }
-    </div>
-
     {
-      page.story && (
-        <div class="story">
-          {page.story.map((block) => {
-            if (block.kind === 'heading') return <h2>{block.text}</h2>;
-            if (block.kind === 'text')
-              return (
+      sections.map(({ title, text, media }) => (
+        <section class="frost panel">
+          <div class="row">
+            {title && <h2>{title}</h2>}
+            <div class="text">
+              {text.map((parts) => (
                 <p>
-                  <Parts parts={block.parts} />
+                  <Parts parts={parts} />
                 </p>
-              );
+              ))}
+            </div>
+          </div>
+          {media.map((block) => {
             if (block.kind === 'gallery') return <StoryGallery title={block.title} shots={block.shots} start={block.start} />;
             if (block.kind === 'image')
               return (
-                <div class="image">
+                <div class="image mono">
                   <NightArt seed={block.art ?? 1} src={block.src} alt={block.alt} width={1600} height={900} />
                 </div>
               );
-            return (
-              <figure class="clip">
-                <video src={block.src} poster={block.poster} autoplay muted loop playsinline preload="metadata" aria-label={block.label} data-motion-video />
-                <figcaption>{block.label}</figcaption>
-              </figure>
-            );
+            if (block.kind === 'clip')
+              return (
+                <figure class="image">
+                  <video src={block.src} poster={block.poster} autoplay muted loop playsinline preload="metadata" aria-label={block.label} data-motion-video />
+                  <figcaption class="quiet">{block.label}</figcaption>
+                </figure>
+              );
           })}
-        </div>
-      )
+        </section>
+      ))
     }
 
     {withPages.length > 1 && <ProjectPager prev={prev} next={next} />}
@@ -106,21 +109,6 @@ const host = project.link && isExternal(project.link) ? new URL(project.link).ho
 </Base>
 
 <script>
-  const main = document.querySelector<HTMLElement>('[data-slug]');
-  try {
-    if (main?.dataset.slug) sessionStorage.setItem('projects-last-viewed', main.dataset.slug);
-  } catch {}
-
-  // Light nav text while it sits over the dark cover.
-  const cover = document.querySelector<HTMLElement>('[data-cover]');
-  const nav = document.querySelector<HTMLElement>('[data-nav]');
-  if (cover && nav) {
-    const update = () => nav.classList.toggle('over-cover', cover.getBoundingClientRect().bottom > 56);
-    update();
-    addEventListener('scroll', update, { passive: true });
-    addEventListener('resize', update);
-  }
-
   // Videos autoplay, unless motion is reduced: then they wait with controls.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     for (const video of document.querySelectorAll<HTMLVideoElement>('[data-motion-video]')) {
@@ -132,197 +120,105 @@ const host = project.link && isExternal(project.link) ? new URL(project.link).ho
 </script>
 
 <style>
-  .cover {
-    position: relative;
-    height: clamp(180px, 26vw, 440px);
-    overflow: hidden;
+  .wide {
+    width: min(100% - 2 * var(--gutter), 1160px);
   }
 
-  .cover::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: 40%;
-    background: linear-gradient(to bottom, transparent, var(--bg));
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
   }
 
-  .case {
-    max-width: 56rem;
-    margin: 0 auto;
-    padding: 56px var(--gutter) 160px;
-    font-family: var(--font-serif);
-    box-sizing: content-box;
+  .intro {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 28px;
   }
 
-  .back {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.15s;
-  }
-
-  .back:hover,
-  .back:focus-visible {
-    color: var(--fg);
-  }
-
-  h1 {
-    margin-top: 24px;
-    text-align: center;
-    font-size: 34px;
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-  }
-
-  .case header {
-    text-align: center;
-  }
-
-  .case header .status,
-  .case header .tech,
-  .case header .site {
-    justify-content: center;
-  }
-
-  .status {
-    display: inline-block;
-    margin-top: 14px;
-    padding: 3px 10px;
-    border: 1px solid color-mix(in srgb, var(--glow) 55%, transparent);
-    border-radius: 999px;
-    color: var(--glow);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .tagline {
-    margin-top: 12px;
-    font-size: 19px;
-    font-style: italic;
-    color: var(--muted);
-  }
-
-  .about,
-  .story p {
-    font-size: 18px;
-    line-height: 1.7;
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
     text-wrap: pretty;
   }
 
-  .about {
-    margin-top: 32px;
-  }
-
-  .site {
+  .name {
     display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    margin-top: 16px;
-    font-family: var(--font-mono);
-    font-size: 13px;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
   }
 
   .tech {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: 24px 0 0;
-    padding: 0;
-    list-style: none;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  .tech li {
-    padding: 4px 9px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-  }
-
-  .poster,
-  .image,
-  .clip video {
-    overflow: hidden;
-    border-radius: 6px;
-    box-shadow: 0 0 0 1px var(--line);
+    gap: 6px;
   }
 
   .poster {
-    margin-top: 64px;
-    aspect-ratio: 16 / 9;
+    align-self: start;
+    overflow: hidden;
+    border-radius: 13px;
   }
 
-  .poster :global(img.art),
-  .image :global(img.art) {
-    object-fit: contain;
-    background: #171c20;
-  }
-
-  .poster video,
-  .clip video {
-    display: block;
+  .poster :global(.art),
+  .poster video {
     width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #000;
+    height: auto;
   }
 
-  .story {
-    display: flex;
-    flex-direction: column;
-    margin-top: 96px;
+  .row {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 28px;
   }
 
-  .story h2 {
-    margin-bottom: 12px;
-    font-size: 19px;
+  h2 {
     font-weight: 600;
-    line-height: 1.5;
   }
 
-  .story h2:not(:first-child) {
-    margin-top: 64px;
+  .text {
+    max-width: 680px;
+    text-wrap: pretty;
   }
 
-  .story p {
-    color: color-mix(in srgb, var(--fg) 78%, transparent);
+  .text p + p {
+    margin-top: 10px;
   }
 
-  .story p + p {
-    margin-top: 20px;
-  }
-
+  /* A single picture lines up with the text column. */
   .image {
-    margin: 24px 0;
+    margin-left: 328px;
+  }
+
+  .image :global(.art),
+  .image video {
     aspect-ratio: 16 / 9;
-  }
-
-  .clip {
-    margin: 48px 0;
-  }
-
-  .clip figcaption {
-    margin-top: 12px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--muted);
+    width: 100%;
+    border-radius: 13px;
+    object-fit: cover;
+    object-position: top;
+    background: #171717;
   }
 
   @media (max-width: 1023px) {
-    .cover {
-      margin-top: 80px;
+    .intro,
+    .row {
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .case {
-      padding-top: 40px;
+    .intro {
+      gap: 20px;
     }
 
-    h1 {
-      font-size: 30px;
+    .row {
+      gap: 4px;
+    }
+
+    .image {
+      margin-left: 0;
     }
   }
 </style>

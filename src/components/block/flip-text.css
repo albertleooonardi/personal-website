@@ -1,0 +1,47 @@
+/* ObsidianUI's flip, from obsidianui.dev. Desktop only, and never for people
+   who ask for less motion: everyone else sees plain text. */
+@media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .flip-char {
+    height: 1.2em;
+    line-height: 1.2em;
+    vertical-align: middle;
+    -webkit-text-fill-color: transparent;
+    animation: obsidian-flip var(--flip-duration, 2.2s) var(--flip-delay, 0s) var(--flip-iteration, infinite) ease;
+  }
+
+  .flip-char::before,
+  .flip-char::after {
+    --opacity: 0;
+    content: attr(data-char);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    -webkit-text-fill-color: currentColor;
+    backface-visibility: hidden;
+    animation: obsidian-flip-fade var(--flip-duration, 2.2s) var(--flip-delay, 0s) var(--flip-iteration, infinite) ease;
+  }
+
+  .flip-char::after {
+    transform: translate(-50%, -50%) translateZ(0.6em);
+  }
+
+  .flip-char::before {
+    --opacity: 1;
+    opacity: 0;
+    transform: translate(-50%, -50%) rotateX(-90deg) translateZ(0.6em);
+  }
+}
+
+@keyframes obsidian-flip {
+  0% { transform: rotateX(0deg); }
+  25%, 100% { transform: rotateX(90deg); }
+}
+
+@keyframes obsidian-flip-fade {
+  25%, 100% { opacity: var(--opacity); }
+}
