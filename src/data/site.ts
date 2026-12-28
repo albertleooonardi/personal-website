@@ -17,7 +17,7 @@ export const site = {
   role: 'Machine Learning Engineer',
   focus: 'I build AI automation, data pipelines, and production ML systems.',
   description: 'Albert Leonardi, machine learning engineer in Jakarta, Indonesia, building AI automation, data pipelines, and production ML systems.',
-  url: 'https://example.com',
+  url: 'https://albertleonardii.vercel.app',
   /** Shown on the home and blog pages, e.g. { label: 'GitHub', href: 'https://github.com/…' }. */
   socials: [
     { label: 'GitHub', href: 'https://github.com/albertleooonardi' },
