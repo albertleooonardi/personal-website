@@ -61,9 +61,9 @@ export const sources: Record<string, Source> = {
   },
   leo: {
     name: 'L.E.O.',
-    role: 'LLM Efficiency Orchestrator',
+    role: 'LLM Execution Orchestrator',
     dates: '2026 · open source',
-    summary: 'An open-source, local-first orchestrator you run yourself, routing every task to the cheapest model that can do it well — still actively being built.',
+    summary: 'An open-source skill for Codex, Gemini CLI, and Claude Code that gets coding agents to check their work.',
     href: '/projects/leo',
   },
 };

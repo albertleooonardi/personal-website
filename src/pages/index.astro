@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import { site, sources } from '../data/site';
-import { highlights, isExternal, projectHref, projects } from '../data/projects';
+import { highlights, isExternal, projectHref } from '../data/projects';
 import { BriefcaseBusiness, GraduationCap, MapPin } from 'lucide-react';
 import { SourceCard } from '../components/SourceCard';
 import { Badge } from '../components/ui/badge';
@@ -23,8 +23,7 @@ const facts = [
   { icon: GraduationCap, text: 'Computer Science, BINUS' },
 ];
 
-// Technologies used in more than one project.
-const skills = [...new Set(projects.flatMap((p) => p.tech))].filter((t) => projects.filter((p) => p.tech.includes(t)).length > 1);
+const skills = ['Python', 'TypeScript', 'React', 'Astro', 'Vercel'];
 
 // Simple Icons (CC0), for the round buttons.
 const icons: Record<string, string> = {

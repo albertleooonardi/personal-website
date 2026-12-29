@@ -60,188 +60,106 @@ export const projects: Project[] = [
   {
     slug: 'leo',
     name: 'L.E.O.',
-    short: 'Routes every task to the cheapest AI model that can do it well',
-    description: 'An open-source app that brings your accounts, API providers, and local models into one workspace, routes every task to the cheapest model that can do it well, searches the web, browses safely, and coordinates a tree of coding agents in your terminal.',
+    short: 'A skill that gets AI coding agents to check their work',
+    description: 'An open-source Agent Skill for Codex, Gemini CLI, and Claude Code. It matches the effort to the task, runs the check that proves the result, and saves progress so a new session can carry on.',
     status: 'Open source',
-    statusNote: 'no hosted version, install it from GitHub and run it yourself',
+    statusNote: 'copy one folder into your project, with nothing else to install',
     year: '2026',
-    tech: ['Python', 'FastAPI', 'SQLAlchemy', 'SQLite', 'Astro', 'TypeScript', '9Router', 'SearXNG', 'Playwright MCP', 'Docker', 'MCP', 'pytest'],
+    tech: ['Agent Skills', 'Claude Code', 'Codex', 'Gemini CLI', 'Markdown', 'Python'],
     art: 3,
     repo: 'https://github.com/albertleooonardi/L.E.O',
     repoLabel: 'get it on GitHub ↗',
-    thumb: '/projects/leo/landing.jpg',
+    thumb: '/projects/leo/mark.svg',
     page: {
-      tagline: 'Your models. One place to think, build, and code.',
+      tagline: 'The right effort for the task, and proof that it works.',
       about: [
-        'An open-source app you run yourself. It brings your AI accounts, API keys, and local models into one place, then sends each task to the cheapest model that can do it well.',
+        'L.E.O. (LLM Execution Orchestrator) is a skill you add to Codex, Gemini CLI, or Claude Code. It gives the agent a clear way to work: decide how much effort a task needs, check the result, then stop.',
       ],
-      cover: '/projects/leo/leo-banner-dark.png',
-      poster: '/projects/leo/landing.jpg',
+      poster: '/projects/leo/mark.svg',
       story: [
-        { kind: 'heading', text: 'Three ways to use it' },
+        { kind: 'heading', text: 'Small task or long run' },
         {
           kind: 'text',
           parts: [
-            'Chat in the browser, code in your terminal with `leocode`, or connect the MCP server so Claude Code and other agents can use your models too.',
+            'Quick makes a small change and runs one focused check. Long Run is for bigger work: it goes through what the task must achieve, one point at a time, until each is verified. It can hand separate pieces to other agents when that helps.',
+          ],
+        },
+        { kind: 'heading', text: 'Eight modes' },
+        {
+          kind: 'text',
+          parts: [
+            'Quick, Long Run, Multitask, Review, Review Plan, Compact, Resume, and Status. Ask for one in plain words, or type `/leo` in Claude Code and `$leo` in Codex.',
+          ],
+        },
+        { kind: 'heading', text: 'Checks that fit the work' },
+        {
+          kind: 'text',
+          parts: [
+            'A landing page gets looked at in a browser. A backend gets tested for failed writes, retries, and requests that arrive together. A small bug is reproduced first, then fixed.',
+          ],
+        },
+        { kind: 'heading', text: 'Continue in a new session' },
+        {
+          kind: 'text',
+          parts: [
+            'Long work is saved in a Markdown checkpoint: the goal, what passed, and what comes next. Resume reads it and rechecks only what has changed since.',
+          ],
+        },
+        { kind: 'heading', text: 'With and without L.E.O.' },
+        {
+          kind: 'text',
+          parts: [
+            'The same brief, built twice: the plain agent on the left, the agent with L.E.O. on the right.',
           ],
         },
         {
           kind: 'gallery',
-          title: 'Inside L.E.O Chat',
+          title: 'With and without L.E.O.',
           shots: [
             {
-              title: 'Auto mode',
-              caption: 'One call to a free model made this coffee page: 9,206 tokens, 36 seconds.',
-              src: '/projects/leo/hero.jpg',
-              alt: 'L.E.O Chat in Auto mode next to the live preview of the coffee page it produced',
+              title: 'Earthlight',
+              caption: 'A 3D globe by Claude Code. The L.E.O. run used 13% fewer tokens, but both sessions held earlier work, so this isn’t proof of a saving.',
+              src: '/projects/leo/earthlight.webp',
+              alt: 'Two 3D globes showing Africa and Europe, plain Claude Code on the left and with L.E.O. on the right',
             },
             {
-              title: 'Reviewed mode',
-              caption: 'Two free models failed, a third wrote the code, and a fourth reviewed it.',
-              src: '/projects/leo/chat-reviewed.jpg',
-              alt: 'A coding request answered in Reviewed mode with the routing decision shown',
+              title: 'Last train, dusk',
+              caption: 'An animated poster by Claude Code. The L.E.O. run used 48% fewer tokens, but it reused earlier work, so this isn’t proof of a saving.',
+              src: '/projects/leo/aonami-dusk.webp',
+              alt: 'Two versions of the Last Train to Aonami poster at dusk, plain Claude Code on the left and with L.E.O. on the right',
             },
             {
-              title: 'Usage, per chat',
-              caption: 'Tokens by model and role, and how each call ended.',
-              src: '/projects/leo/chat-usage.jpg',
-              alt: 'The per-chat usage panel with tokens by model, role, and outcome',
+              title: 'Last train, night',
+              caption: 'The same two posters, switched to night.',
+              src: '/projects/leo/aonami-night.webp',
+              alt: 'Both Last Train to Aonami posters in their night scene, with a crescent moon on the left and a full moon on the right',
             },
             {
-              title: 'Usage, overall',
-              caption: 'Tokens, success rate, and cost across every chat.',
-              src: '/projects/leo/usage-page.jpg',
-              alt: 'The usage page with tokens, success rate, context, and cost across all chats',
+              title: 'Last train, dawn',
+              caption: 'And at dawn, with the train arriving.',
+              src: '/projects/leo/aonami-dawn.webp',
+              alt: 'Both Last Train to Aonami posters in their dawn scene, each with a train at the station',
             },
             {
-              title: 'Models',
-              caption: 'Switch models on or off, and set their strength and skills.',
-              src: '/projects/leo/settings-models.jpg',
-              alt: 'Settings Models page grouping models by provider with switches, strengths, and skills',
+              title: 'Koi pond',
+              caption: 'An animated pond made of text, by Claude Code. L.E.O. used 3% more tokens. The two sessions weren’t identical.',
+              src: '/projects/leo/koi-pond.webp',
+              alt: 'Two ASCII koi ponds side by side, plain Claude Code on the left and with L.E.O. on the right',
             },
             {
-              title: 'Routing',
-              caption: 'Auto looks for the best fit first, then the lowest cost.',
-              src: '/projects/leo/settings-routing.jpg',
-              alt: 'Settings Routing page with Auto, Free first, Local first, and By priority options',
+              title: 'Reading list',
+              caption: 'A small app by Codex. Both passed 11 of 11 checks, and L.E.O. used 62% more tokens.',
+              src: '/projects/leo/reading-list.webp',
+              alt: 'Two reading-list apps side by side, plain Codex on the left and L.E.O. Long Run on the right',
             },
           ],
         },
-        { kind: 'heading', text: 'Connect your models' },
+        { kind: 'heading', text: 'What the tests show' },
         {
           kind: 'text',
           parts: [
-            'Sign in to an account, paste an API key, or point L.E.O. at a local server. Paid OpenRouter models stay off until you allow them.',
-          ],
-        },
-        { kind: 'heading', text: 'Search, browser, and connectors' },
-        {
-          kind: 'text',
-          parts: [
-            'Web search and a private browser install with the app. The agent can look at pages freely, but asks before it clicks or types.',
-          ],
-        },
-        {
-          kind: 'gallery',
-          title: 'Search, browser, and connectors',
-          shots: [
-            {
-              title: 'Built-in web search',
-              caption: 'Works on a fresh install, with nothing to configure.',
-              src: '/projects/leo/settings-search.webp',
-              alt: 'Settings → Web search using the built-in search, with When needed, pages to read, and a Test search button',
-            },
-            {
-              title: 'The Browser connector',
-              caption: 'Looking is allowed. Acting on a page asks first.',
-              src: '/projects/leo/settings-browser.webp',
-              alt: 'The built-in Browser connector with 22 tools, each set to Allow or Ask',
-            },
-            {
-              title: 'Suggested connectors',
-              caption: 'One click adds a remote MCP server.',
-              src: '/projects/leo/settings-connectors.webp',
-              alt: 'Settings → Connectors with the Suggested list: Context7, DeepWiki, Microsoft Learn, Cloudflare Docs, Hugging Face, and Notion',
-            },
-          ],
-        },
-        { kind: 'heading', text: 'How routing works' },
-        {
-          kind: 'text',
-          parts: [
-            'Simple rules read each request, so choosing a model costs no tokens. The task then gets one quick answer, an answer that a second model reviews, or a plan of up to three steps. If a model fails, the next one takes over.',
-          ],
-        },
-        { kind: 'heading', text: 'A tree of agents' },
-        {
-          kind: 'text',
-          parts: [
-            'In the terminal, a strong model plans, a mid-level one delegates, and light ones edit files and run tests. It asks before edits and commands.',
-          ],
-        },
-        {
-          kind: 'gallery',
-          title: 'Inside L.E.O.C.O.D.E',
-          shots: [
-            {
-              title: 'The tree at work',
-              caption: 'The root plans while two workers run in parallel. Recorded with scripted demo models.',
-              src: '/projects/leo/cli-live-tree.png',
-              alt: 'The live agent tree with a root planning while two worker agents run',
-            },
-            {
-              title: 'Welcome',
-              caption: 'Your project, models, approval mode, and account.',
-              src: '/projects/leo/cli-welcome.png',
-              alt: 'The compact L.E.O.C.O.D.E welcome screen with project, models, mode, and account',
-            },
-            {
-              title: 'Approval',
-              caption: 'Each file change and command asks first.',
-              src: '/projects/leo/cli-approval.png',
-              alt: 'An approval menu showing the file the agent wants to write',
-            },
-            {
-              title: 'Done',
-              caption: 'The finished task and the test run it passed.',
-              src: '/projects/leo/cli-done.png',
-              alt: 'The finished task with the full agent tree drawn as an ASCII graph',
-            },
-            {
-              title: 'A real tree',
-              caption: 'Four agents on free models: 50 calls, 542K tokens, $0. The cost goal isn’t met yet.',
-              src: '/projects/leo/cli-real-tree.png',
-              alt: 'A real four-agent tree run on free models with 50 calls and 542 thousand tokens',
-            },
-          ],
-        },
-        { kind: 'heading', text: 'Under the hood' },
-        {
-          kind: 'text',
-          parts: [
-            'Chats run in a background worker, so closing the tab doesn’t stop them, and another worker can pick up where one failed. See the ',
-            { text: 'architecture notes', href: 'https://github.com/albertleooonardi/L.E.O/blob/main/docs/architecture.md' },
-            '.',
-          ],
-        },
-        { kind: 'heading', text: 'Compared with Gemini and ChatGPT' },
-        {
-          kind: 'text',
-          parts: [
-            'Using free models only, L.E.O. matched both on four coding and reasoning tasks. Its coffee page scored 79–93% on a 14-point checklist. The samples are small, so treat this as a hint.',
-          ],
-        },
-        {
-          kind: 'image',
-          alt: 'The coffee landing pages produced by Gemini, ChatGPT, and L.E.O. side by side',
-          src: '/projects/leo/qa-coffee-pages.jpg',
-        },
-        { kind: 'heading', text: 'Tests and known gaps' },
-        {
-          kind: 'text',
-          parts: [
-            '632 tests pass. Two routing bugs remain: a pinned reviewer can review its own answer, and a model that is too light can outrank a stronger one. The agent tree’s efficiency isn’t proven yet. Details are in the ',
-            { text: 'QA report', href: 'https://github.com/albertleooonardi/L.E.O/blob/main/docs/qa/algorithm-verification-2026-11-11.md' },
+            'In the larger Codex tests, both versions passed the same checks, and plain Codex usually used fewer tokens. L.E.O. used 14% fewer in one early Quick test. With Claude Code, it used fewer in two of three builds, but those sessions weren’t equal. Token savings aren’t proven yet. See the ',
+            { text: 'full results', href: 'https://github.com/albertleooonardi/L.E.O#what-the-benchmarks-show' },
             '.',
           ],
         },
@@ -249,7 +167,9 @@ export const projects: Project[] = [
         {
           kind: 'text',
           parts: [
-            'On macOS or Linux, install Node.js 24 LTS and uv, clone the repo, and run `./start.sh`. On Windows, follow the WSL2 guide in the repo. L.E.O. is experimental and MIT-licensed.',
+            'Copy the `skills/leo` folder into `.claude/skills/` for Claude Code, or `.agents/skills/` for Codex and Gemini CLI. Then ask: “Use L.E.O. to fix this failing test in Quick mode.” The ',
+            { text: 'install guide', href: 'https://github.com/albertleooonardi/L.E.O/blob/main/skills/README.md' },
+            ' has the details. MIT-licensed.',
           ],
         },
       ],
